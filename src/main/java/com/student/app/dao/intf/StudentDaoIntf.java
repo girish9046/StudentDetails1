@@ -11,7 +11,7 @@ import com.student.app.model.Student;
 @Scope(value = WebApplicationContext.SCOPE_REQUEST, proxyMode = ScopedProxyMode.TARGET_CLASS)
 public interface StudentDaoIntf {
 
-	public void UpdateStudent(Student student)  throws Exception;
+	public void updateStudent(Student student)  throws Exception;
 	public void addStudent(Student student)  throws Exception;
 	public Object getAllStudents()  throws Exception ;
 	public void deleteStudent(String id)  throws Exception;

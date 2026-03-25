@@ -18,7 +18,8 @@ import lombok.Setter;
 public class Response {
 	
 	private Student student;
-	private ArrayList<ErrorResponse> errorResponseList = new ArrayList<>();
+	//private ConcurrentLinkedQueue<ErrorResponse> errorResponseList = new ConcurrentLinkedQueue<>();
+	private ArrayList<ErrorResponse> errorResponseList ;
 
 	
 }

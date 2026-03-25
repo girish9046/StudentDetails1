@@ -1,6 +1,6 @@
 package com.student.app.service.intf;
 
-import java.util.ArrayList;
+import java.util.List;
 
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
@@ -16,8 +16,8 @@ public interface StudentServiceIntf {
 
 	public void UpdateStudent(Student student)  throws Exception;
 	public void addStudent(Student student)  throws Exception;
-	public ArrayList<Student> getAllStudents()  throws Exception ;
-	public ArrayList<Student> findAllByOrderByIdAsc();
+	public List<Student> getAllStudents()  throws Exception ;
+	public List<Student> findAllByOrderByIdAsc();
 	public void deleteStudent(String id)  throws Exception;
 	public Response getStudent(String id)  throws Exception;
 }

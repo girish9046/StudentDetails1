@@ -2,7 +2,6 @@ package com.student.app.error;
 
 import java.util.Date;
 
-import org.springframework.context.annotation.Configuration;
 import org.springframework.stereotype.Component;
 
 import lombok.AllArgsConstructor;
@@ -18,9 +17,9 @@ import lombok.Setter;
 public class ErrorResponse {
 
 	private int errorCode;
-	private String error;
+	//private String error;
 	private String errorMessage;
-	private String path;
+	//private String path;
 	private Date timestamp;
 
 }

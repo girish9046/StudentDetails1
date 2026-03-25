@@ -1,12 +1,9 @@
 package com.student.app.service.impl;
 
-import com.student.app.error.ErrorResponse;
-import com.student.app.error.ResourceNotFoundException;
-
 import java.util.ArrayList;
-import java.util.Date;
 
-import org.springframework.beans.factory.annotation.Autowired;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.context.annotation.Scope;
 import org.springframework.context.annotation.ScopedProxyMode;
@@ -14,6 +11,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.context.WebApplicationContext;
 
 import com.student.app.dao.intf.StudentDaoIntf;
+import com.student.app.error.ErrorMessageHandler;
 import com.student.app.model.Student;
 import com.student.app.response.Response;
 import com.student.app.service.intf.StudentServiceIntf;
@@ -22,21 +20,44 @@ import com.student.app.service.intf.StudentServiceIntf;
 @Scope(value = WebApplicationContext.SCOPE_REQUEST, proxyMode = ScopedProxyMode.TARGET_CLASS)
 public class StudentServiceMysql implements StudentServiceIntf {
 
+	private static final Logger logger = LoggerFactory.getLogger(StudentServiceMysql.class);
+	
 	// private final ErrorResponse errorResponse = new ErrorResponse();
 
-	@Autowired
-	@Qualifier("studentmysqldao") //  //studentmysqldao //studentdaomysqlprocedure
-	StudentDaoIntf studentdao;
+//	@Autowired
+//	@Qualifier("studentmysqldao") //  //studentmysqldao //studentdaomysqlprocedure
+//	StudentDaoIntf studentdao;
+//
+//	@Autowired
+//	Response response;
+//
+//	@Autowired
+//	Student student;
+//	
+//	@Autowired
+//	ErrorMessageHandler errorMessageHandler;
+	
+	
+	private  Response response; // Field is final, ensuring immutability
+	private  Student student; // Field is final, ensuring immutability
+	private   ErrorMessageHandler errorMessageHandler; // Field is final, ensuring immutability
+	//@Qualifier("studentmysqldao") //studentdaomysqlprocedure
+	private StudentDaoIntf studentdao; //check interface and dao this has two references sqlquery and procedures
 
-	@Autowired
-	Response response;
-
-	@Autowired
-	Student student;
+	// Constructor for injection (Spring automatically injects ReportDAO here)
+	public StudentServiceMysql(Response response,Student student,ErrorMessageHandler errorMessageHandler,@Qualifier("studentmysqldao") StudentDaoIntf studentdao) {
+		this.response = response;
+		this.errorMessageHandler = errorMessageHandler;
+		this.student = student;
+		this.studentdao = studentdao;
+	}
+	
+	
+	
 
 
 	public void UpdateStudent(Student student) throws Exception {
-		studentdao.UpdateStudent(student);
+		studentdao.updateStudent(student);
 	}
 	public void addStudent(Student student) throws Exception {
 		studentdao.addStudent(student);
@@ -48,26 +69,29 @@ public class StudentServiceMysql implements StudentServiceIntf {
 	}
 
 	public ArrayList<Student> getAllStudents() throws Exception {
-		System.err.println("getAllStudentsmysqlgetAllStudentsmysqlgetAllStudentsmysql-----222");
-		ArrayList<Student> studentslist = (ArrayList<Student>) studentdao.getAllStudents();
-		return studentslist;
+		logger.info("getAllStudentsmysqlgetAllStudentsmysqlgetAllStudentsmysql-----222");
+		return (ArrayList<Student>) studentdao.getAllStudents();
 	}
 
 	public Response getStudent(String id) throws Exception {
 		student = studentdao.getStudent(id);
 		response.setStudent(student);
-		System.out.println(".........getId......" + student.getId());
+		logger.info(".........getId...... {} " , student.getId());
 		if (student.getId() == 0) {
-			throw new ResourceNotFoundException("Item ID " + id + " not found");
+			
+			errorMessageHandler.addErrortoList(404);
+			//throw new ResourceNotFoundException("Item ID " + id + " not found");
 		}
-		System.out.println(".........getId.22....." + student.getId());
+		//System.out.println(".........StudentServiceMysql......" + response.getErrorResponseList().getFirst().getErrorMessage());
+		
+		logger.info(".........getId.22..... {} " , student.getId());
 		return response;
 	}
 
 	@Override
 	public ArrayList<Student> findAllByOrderByIdAsc() {
 		// TODO Auto-generated method stub
-		return null;
+		return new ArrayList<>();
 	}
 
 //	@Override
