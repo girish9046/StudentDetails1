@@ -2,6 +2,8 @@ package com.student.app.jwt.token.jwt;
 
 import java.util.Arrays;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -17,9 +19,13 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import com.student.app.controller.StudentDetailsController;
+
 @Configuration
 @EnableWebSecurity
 public class SecurityConfigJWT {
+
+	private static final Logger logger = LoggerFactory.getLogger(SecurityConfigJWT.class);
 
 	private JwtFilter jwtFilter;
 	// private CustomUserDetailsService userDetailsService;
@@ -33,7 +39,7 @@ public class SecurityConfigJWT {
 
 	@Bean
 	public SecurityFilterChain securityFilterChain(HttpSecurity http) {
-		System.out.println("........securityFilterChainsecurityFilterChain.......");
+		logger.info("........securityFilterChainsecurityFilterChain.......");
 //	    	http
 //            .csrf(AbstractHttpConfigurer::disable)
 //            .authorizeHttpRequests(auth -> auth
@@ -43,9 +49,12 @@ public class SecurityConfigJWT {
 
 		http.csrf(csrf -> csrf.disable()) // Disable CSRF for stateless APIs
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS)) // Use
-				.authorizeHttpRequests(
-						auth -> auth.requestMatchers("/api/student/token/**", "/api/student/register/**").permitAll() // Allow
-								.anyRequest().authenticated() // Secure all other endpoints
+				.authorizeHttpRequests(auth -> auth
+						//.requestMatchers("/api/student/token/**", "/api/student/register/**", "/api/student/**")
+						//.permitAll() // Allow
+						.requestMatchers("/api/student/**").permitAll()// to bypass jwtfilter and use the controller
+																		// validation
+						.anyRequest().authenticated() // Secure all other endpoints
 				);
 
 		// Add the custom JWT filter before the standard
